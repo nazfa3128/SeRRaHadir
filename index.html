@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Makluman Ketidakhadiran – SK Ru Rendang</title>
+<meta name="theme-color" content="#5B2470">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--u:#5B2470;--u2:#3E1650;--bg:#F6F3F9;--ink:#1D1630;--mute:#6A5F78;--line:#D8CDE0;--soft:#EEEAF1;--ok:#1F7A4D;--err:#B42318}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+  .app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+  header{background:var(--u);color:#fff;padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:44px;height:52px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+  .brand small{display:block;font-size:13px;color:#E7D9EE;font-weight:500}
+  .brand b{font-size:19px;font-weight:800;letter-spacing:-.2px}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#E7D9EE}
+  .pill{background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+  nav.steps{display:flex;gap:8px;padding:16px 20px 4px}
+  nav.steps span{flex:1;height:6px;border-radius:3px;background:#DCD3E3;transition:background .3s}
+  nav.steps span.on{background:var(--u)}
+  main{flex:1;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px}
+  .lbl{font-size:13px;font-weight:600;color:var(--mute)}
+  h1{margin:2px 0 0;font-size:24px;font-weight:800;letter-spacing:-.3px}
+  .grid{display:grid;grid-template-columns:64px repeat(3,minmax(0,1fr));gap:8px;align-items:center}
+  .grid .h{font-size:12px;font-weight:700;color:var(--mute);text-align:center}
+  .grid .t{font-size:14px;font-weight:700}
+  button{font-family:inherit;cursor:pointer}
+  .cls{height:56px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:16px;font-weight:700}
+  .cls:active{transform:scale(.97)}
+  .cls[disabled]{border-style:dashed;border-color:#D3CBDA;background:var(--soft);color:#A89FB3;font-size:15px;cursor:not-allowed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  .cls[disabled] i{font-style:normal;font-size:10px;font-weight:600}
+  .note{margin:0;font-size:12px;line-height:1.5;color:#8A7F96;background:var(--soft);border-radius:10px;padding:8px 12px}
+  .hint{margin:0;font-size:13px;line-height:1.5;color:var(--mute)}
+  .back{align-self:flex-start;background:none;border:0;color:var(--u);font-weight:700;font-size:14px;padding:0}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:#EDE4F2;color:var(--u);font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px}
+  input[type=search],textarea{width:100%;font-family:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);outline:none}
+  input[type=search]:focus,textarea:focus{border-color:var(--u)}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .name{text-align:left;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:10px 14px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
+  .name .n{width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--mute);font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .name:active{border-color:var(--u)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--ink)}
+  .opt.on{background:var(--u);border-color:var(--u);color:#fff}
+  .row{display:flex;gap:8px}
+  .row .opt{flex:1;border-radius:12px}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .check{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+  .check input{width:22px;height:22px;accent-color:var(--u)}
+  .go{height:56px;border-radius:14px;border:0;background:var(--ok);color:#fff;font-size:17px;font-weight:800;box-shadow:0 4px 12px rgba(31,122,77,.28)}
+  .go[disabled]{background:#A9C9B7;box-shadow:none}
+  .err{color:var(--err);font-size:13px;font-weight:600;min-height:18px;margin:0}
+  .done{align-items:center;text-align:center;padding-top:28px}
+  .tick{width:84px;height:84px;border-radius:50%;background:#E3F2EA;color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800}
+  .sum{width:100%;text-align:left}
+  .sum div{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--soft)}
+  .sum div:last-child{border:0}
+  .sum span{color:var(--mute)}
+  .sum b{text-align:right}
+  .ghost{height:50px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--u);font-size:15px;font-weight:800;width:100%}
+  .load{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;padding:20px 0}
+  .spin{width:20px;height:20px;border:3px solid #DCD3E3;border-top-color:var(--u);border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  footer{font-size:11px;color:#A89FB3;text-align:center;padding:0 20px 18px}
+  footer a{color:#A89FB3}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="Logo SK Ru Rendang">
+      <div><small id="sekolah">SK Ru Rendang</small><b>Makluman Ketidakhadiran</b></div>
+    </div>
+    <div class="meta"><span class="pill" id="tarikh">&nbsp;</span><span>Sebelum 8.00 pagi</span></div>
+  </header>
+  <nav class="steps" id="steps"><span class="on"></span><span></span><span></span></nav>
+
+  <!-- 1. Kelas -->
+  <main id="s1">
+    <div><div class="lbl">Langkah 1 daripada 3</div><h1>Kelas anak anda?</h1></div>
+    <div id="kelasLoad" class="load"><div class="spin"></div>Memuatkan senarai kelas…</div>
+    <div class="grid" id="kelasGrid" hidden></div>
+    <p class="hint">Tekan kelas anak anda. Senarai nama murid kelas itu akan dipaparkan seterusnya.</p>
+    <p class="note" id="nota" hidden>Kelas berwarna kelabu belum menggunakan sistem ini. Sila maklumkan terus kepada guru kelas.</p>
+    <p class="err" id="e1"></p>
+  </main>
+
+  <!-- 2. Nama -->
+  <main id="s2" hidden>
+    <button class="back" data-go="1">‹ Tukar kelas</button>
+    <div><div class="lbl">Langkah 2 daripada 3 · <span class="chip" id="c2"></span></div><h1>Nama anak anda?</h1></div>
+    <input type="search" id="cari" placeholder="Taip sebahagian nama…" autocomplete="off">
+    <div id="muridLoad" class="load"><div class="spin"></div>Memuatkan senarai murid…</div>
+    <div class="list" id="senarai"></div>
+    <p class="err" id="e2"></p>
+  </main>
+
+  <!-- 3. Sebab & tempoh -->
+  <main id="s3" hidden>
+    <button class="back" data-go="2">‹ Tukar nama</button>
+    <div><div class="lbl">Langkah 3 daripada 3</div><h1 id="namaPilih" style="font-size:19px"></h1><span class="chip" id="c3"></span></div>
+    <div class="lbl">Sebab tidak hadir</div>
+    <div class="chips" id="sebab"></div>
+    <div class="lbl">Mula tidak hadir</div>
+    <div class="row" id="mula"></div>
+    <div class="lbl">Berapa hari persekolahan?</div>
+    <div class="row" id="hari"></div>
+    <div class="card">
+      <label class="check"><input type="checkbox" id="mc"> Ada sijil sakit (MC) – akan diserahkan kepada guru kelas</label>
+      <textarea id="catatan" rows="2" maxlength="200" placeholder="Catatan untuk guru kelas (pilihan)"></textarea>
+    </div>
+    <p class="err" id="e3"></p>
+    <button class="go" id="hantar" disabled>Hantar makluman</button>
+  </main>
+
+  <!-- 4. Berjaya -->
+  <main id="s4" class="done" hidden>
+    <div class="tick">✓</div>
+    <h1>Makluman diterima</h1>
+    <p class="hint">Terima kasih. Guru kelas akan dimaklumkan.</p>
+    <div class="card sum" id="ringkasan"></div>
+    <button class="ghost" id="lagi">Hantar makluman lain</button>
+  </main>
+
+  <footer>SeRRa Hadir · SK Ru Rendang · <a href="privasi.html">Dasar privasi</a></footer>
+</div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxAHKGLbaJv2BiYhs47PUj9t5oWi7i-H4RzvxGighp4-pQqzcOxMKByNcXdl_nXbfT8uw/exec';
+const $ = id => document.getElementById(id);
+const st = { cfg: null, kelas: '', nama: '', sebab: '', mula: '', hari: 1, murid: {} };
+
+function langkah(n) {
+  ['s1','s2','s3','s4'].forEach((id, i) => $(id).hidden = i !== n - 1);
+  [...$('steps').children].forEach((s, i) => s.classList.toggle('on', i < Math.min(n, 3)));
+  $('steps').hidden = n === 4;
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => langkah(+b.dataset.go));
+
+async function api(params, body) {
+  const url = API + '?' + new URLSearchParams(params);
+  const r = body
+    ? await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    : await fetch(url);
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Ralat tidak diketahui.');
+  return j.data;
+}
+
+function tarikhLabel(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' });
+}
+
+function pendek(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const hari = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'][new Date(y, m - 1, d).getDay()];
+  return hari + ' ' + String(d).padStart(2, '0') + '/' + String(m).padStart(2, '0');
+}
+
+async function mula() {
+  $('tarikh').textContent = new Date().toLocaleDateString('ms-MY', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+  try {
+    st.cfg = await api({ action: 'config' });
+    $('sekolah').textContent = st.cfg.sekolah;
+    lukisKelas();
+  } catch (e) {
+    $('kelasLoad').hidden = true;
+    $('e1').textContent = 'Tidak dapat memuatkan borang. Sila cuba sebentar lagi. (' + e.message + ')';
+  }
+}
+
+function lukisKelas() {
+  const g = $('kelasGrid');
+  g.innerHTML = '<span></span><span class="h">NEXUS</span><span class="h">NOVA</span><span class="h">NEURON</span>';
+  const peta = {}; st.cfg.kelas.forEach(k => peta[k.kelas] = k.aktif);
+  let adaTutup = false;
+  for (let t = 1; t <= 6; t++) {
+    g.insertAdjacentHTML('beforeend', '<span class="t">Tahun ' + t + '</span>');
+    ['NEXUS', 'NOVA', 'NEURON'].forEach(a => {
+      const k = t + ' ' + a, label = t + ' ' + a[0] + a.slice(1).toLowerCase();
+      const b = document.createElement('button');
+      b.className = 'cls';
+      if (peta[k]) { b.textContent = label; b.onclick = () => pilihKelas(k); }
+      else { b.disabled = true; b.innerHTML = label + '<i>Belum dibuka</i>'; adaTutup = true; }
+      g.appendChild(b);
+    });
+  }
+  $('kelasLoad').hidden = true; g.hidden = false; $('nota').hidden = !adaTutup;
+}
+
+async function pilihKelas(k) {
+  st.kelas = k; $('c2').textContent = k; $('cari').value = ''; $('e2').textContent = '';
+  $('senarai').innerHTML = ''; langkah(2);
+  if (!st.murid[k]) {
+    $('muridLoad').hidden = false;
+    try { st.murid[k] = await api({ action: 'murid', kelas: k }); }
+    catch (e) { $('muridLoad').hidden = true; $('e2').textContent = e.message; return; }
+  }
+  $('muridLoad').hidden = true; lukisMurid();
+}
+
+function lukisMurid() {
+  const q = $('cari').value.trim().toUpperCase();
+  const l = $('senarai'); l.innerHTML = '';
+  const senarai = st.murid[st.kelas] || [];
+  senarai.forEach((n, i) => {
+    if (q && n.indexOf(q) === -1) return;
+    const b = document.createElement('button');
+    b.className = 'name';
+    b.innerHTML = '<span class="n">' + (i + 1) + '</span><span></span>';
+    b.lastChild.textContent = n;
+    b.onclick = () => pilihNama(n);
+    l.appendChild(b);
+  });
+  if (!l.children.length) l.innerHTML = '<p class="hint">Tiada nama sepadan. Jika nama anak tiada dalam senarai, sila hubungi guru kelas.</p>';
+}
+$('cari').oninput = lukisMurid;
+
+function pilihNama(n) {
+  st.nama = n; st.sebab = ''; st.hari = 1; $('e3').textContent = '';
+  $('namaPilih').textContent = n; $('c3').textContent = st.kelas;
+  $('mc').checked = false; $('catatan').value = '';
+  const s = $('sebab'); s.innerHTML = '';
+  st.cfg.sebab.forEach(x => {
+    const b = document.createElement('button'); b.className = 'opt'; b.textContent = x;
+    b.onclick = () => { st.sebab = x; [...s.children].forEach(c => c.classList.toggle('on', c === b)); semak(); };
+    s.appendChild(b);
+  });
+  const pilihan = [];
+  if (st.cfg.hariIniSekolah) pilihan.push(['Hari ini', st.cfg.hariIni]);
+  pilihan.push([pendek(st.cfg.esokSekolah), st.cfg.esokSekolah]);
+  st.mula = pilihan[0][1];
+  butang($('mula'), pilihan.map(p => p[0]), 0, i => { st.mula = pilihan[i][1]; });
+  [...$('mula').children].forEach((b, i) => b.title = tarikhLabel(pilihan[i][1]));
+  butang($('hari'), Array.from({ length: st.cfg.maksHari }, (_, i) => String(i + 1)), 0, i => { st.hari = i + 1; });
+  semak(); langkah(3);
+}
+
+function butang(el, label, aktif, cb) {
+  el.innerHTML = '';
+  label.forEach((t, i) => {
+    const b = document.createElement('button'); b.className = 'opt' + (i === aktif ? ' on' : ''); b.textContent = t;
+    b.onclick = () => { [...el.children].forEach(c => c.classList.toggle('on', c === b)); cb(i); };
+    el.appendChild(b);
+  });
+}
+
+function semak() { $('hantar').disabled = !st.sebab; }
+
+$('hantar').onclick = async () => {
+  const b = $('hantar'); b.disabled = true; b.textContent = 'Menghantar…'; $('e3').textContent = '';
+  try {
+    const r = await api(null, {
+      action: 'submit', kelas: st.kelas, nama: st.nama, sebab: st.sebab,
+      mula: st.mula, hari: st.hari, mc: $('mc').checked, catatan: $('catatan').value
+    });
+    const baris = [['Nama', r.nama], ['Kelas', r.kelas], ['Sebab', r.sebab],
+      ['Tarikh', r.tarikh.join('<br>')], ['No. rujukan', r.id]];
+    $('ringkasan').innerHTML = baris.map(x => '<div><span>' + x[0] + '</span><b></b></div>').join('');
+    [...$('ringkasan').children].forEach((d, i) => {
+      if (i === 3) d.lastChild.innerHTML = r.tarikh.map(t => t.replace(/[<>&]/g, '')).join('<br>');
+      else d.lastChild.textContent = baris[i][1];
+    });
+    langkah(4);
+  } catch (e) {
+    $('e3').textContent = 'Gagal dihantar: ' + e.message + ' Sila cuba sekali lagi.';
+  } finally {
+    b.textContent = 'Hantar makluman'; semak();
+  }
+};
+$('lagi').onclick = () => langkah(1);
+
+mula();
+</script>
+</body>
+</html>
